@@ -1,61 +1,46 @@
-# Deploying a Linux Web App via Azure CLI
+# Deploying a Linux Python Web App with Azure CLI
 
-Documentation covering the deployment of a dedicated Linux App Service plan, provisioning of a Python web application, resource inspection in the Azure Portal, and live endpoint verification using Azure CLI in the East US region.
+## Objective
 
----
+Create a Linux App Service plan and a Python web app with Azure CLI, then verify the web app is running at its default domain.
 
-## 1. Architecture & Provisioned Resources
+## Resources Created
 
-All infrastructure was provisioned in the East US region under a dedicated resource group:
+- App Service plan `demoserviceplan` in East US, Linux, Basic B1 tier, 1 instance
+- Web app `demowebapposa` on Linux with the Python 3.13 runtime stack
+- Default domain `demowebapposa.azurewebsites.net`
 
-* App Service Plan: demoserviceplan - Linux-based hosting plan configured under the Basic (B1) tier with 1 dedicated worker instance
-* Web App: demowebapposa - Azure App Service running on Linux with the Python 3.13 runtime stack
-* Default Domain: demowebapposa.azurewebsites.net - Public HTTPS endpoint serving the web application
+![Resource group resources](images/01-resource-group-resources.png)
 
-![Resource Group Inventory](resources.png)
+## Implementation
 
-*Resource group overview confirming the provisioned App Service plan and Web App resources.*
+### 1. Create the App Service plan
 
----
+Created the Linux App Service plan `demoserviceplan` with Azure CLI on the Basic B1 SKU.
 
-## 2. Step-by-Step Implementation
+![Create App Service plan](images/02-create-app-service-plan.png)
 
-### Step 1: Create Linux App Service Plan
+### 2. Create the web app
 
-Provisioned the underlying compute infrastructure using the Azure CLI by defining an App Service plan named demoserviceplan under the Basic B1 SKU with Linux operating system support enabled.
+Created the web app `demowebapposa` on `demoserviceplan` with Azure CLI, using the Python 3.13 runtime.
 
-![Create App Service Plan](create-service-plan.png)
+![Create web app](images/03-create-web-app.png)
 
-*Creating the Linux App Service plan with B1 pricing tier via Azure CLI.*
+### 3. Review the web app in the Azure Portal
 
----
+Opened `demowebapposa` in the Azure Portal and confirmed the Running status, Linux operating system, Python 3.13 runtime stack, Basic B1 plan, and default domain.
 
-### Step 2: Provision Web App with Python Runtime
+![Web app overview](images/04-web-app-overview.png)
 
-Created the web application resource named demowebapposa attached to demoserviceplan, configuring the runtime stack to Python 3.13 within the target resource group.
+## Validation
 
-![Create Web App](webapp-create.png)
+Opened `demowebapposa.azurewebsites.net` in a browser. The page confirmed the web app is running and waiting for content, built with Python, over HTTPS.
 
-*Deploying the Python 3.13 web app linked to the App Service plan via Azure CLI.*
+![Web app running](images/05-web-app-running.png)
 
----
+## Key Learnings
 
-### Step 3: Inspect Web App Configuration in Azure Portal
-
-Verified the deployed App Service in the Azure Portal to confirm the Running status, Linux OS environment, Python 3.13 runtime stack configuration, and assigned default domain.
-
-![Validate Web App in Portal](validation-webapp.png)
-
-*Reviewing the essentials, runtime stack, hosting tier, and domain settings in the portal.*
-
----
-
-### Step 4: Verify Live Web Application
-
-Accessed the default domain (demowebapposa.azurewebsites.net) in a web browser to verify that the application service was operational and serving the default Python landing page over HTTPS.
-
-![Verify Web App Running](verify-webapp.png)
-
-*Browser confirmation displaying the active Azure App Service Python interface.*
-
-
+- Creating a Linux App Service plan with Azure CLI
+- Deploying a Python web app to Azure App Service
+- App Service plan tiers and runtime stack selection
+- Verifying a web app at its default Azure domain
